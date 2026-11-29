@@ -29,6 +29,44 @@
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LQBQH7QZMG"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-LQBQH7QZMG',{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});
+document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest&&e.target.closest('a[href]');
+  if(!a)return;
+  var href=a.href||'',u=href.toLowerCase(),kind='';
+  if(u.indexOf('/registration')!==-1)kind='register';
+  else if(u.indexOf('apps.apple.com')!==-1)kind='app_store';
+  else if(u.indexOf('training.accumentum.net')!==-1)kind='sign_in';
+  else if(u.indexOf('pathpass')!==-1)kind='pathpass';
+  else if(u.indexOf('/training')!==-1)kind='catalog';
+  if(!kind)return;
+  var text=(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,100);
+  if(/@/.test(text)||/@/.test(href))return;
+  gtag('event','cta_click',{cta_type:kind,link_url:href,link_text:text,page_path:location.pathname});
+},true);
+document.addEventListener('submit',function(e){
+  var form=e.target;
+  if(!form||form.tagName!=='FORM')return;
+  gtag('event','form_submit',{form_id:form.id||form.getAttribute('name')||'form',page_path:location.pathname});
+},true);
+(function(){
+  var marks={};
+  function onScroll(){
+    var doc=document.documentElement,h=doc.scrollHeight-doc.clientHeight;
+    if(h<=0)return;
+    var pct=Math.round(((window.scrollY||doc.scrollTop||0)/h)*100);
+    [25,50,75,90].forEach(function(m){
+      if(pct>=m&&!marks[m]){marks[m]=1;gtag('event','scroll_depth',{percent_scrolled:m,page_path:location.pathname});}
+    });
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+})();
+</script>
 <style>
 @font-face{font-family:"Satoshi Fallback";src:local("Arial"),local("Helvetica"),local("Liberation Sans");size-adjust:98.5%}
 @font-face{font-family:"Newsreader Fallback";src:local("Georgia"),local("Times New Roman");size-adjust:104%}
