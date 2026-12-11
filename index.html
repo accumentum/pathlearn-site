@@ -29,7 +29,8 @@
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preload" href="/fonts/Satoshi-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Newsreader-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-LQBQH7QZMG"></script>
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="dns-prefetch" href="https://www.google-analytics.com">
 <script>
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
@@ -65,6 +66,25 @@ document.addEventListener('submit',function(e){
     });
   }
   window.addEventListener('scroll',onScroll,{passive:true});
+})();
+</script>
+<script>
+(function(){
+  var loaded=false;
+  function loadGtag(){
+    if(loaded)return;
+    loaded=true;
+    var s=document.createElement('script');
+    s.async=true;
+    s.src='https://www.googletagmanager.com/gtag/js?id=G-LQBQH7QZMG';
+    document.head.appendChild(s);
+  }
+  function schedule(){
+    if('requestIdleCallback' in window){requestIdleCallback(loadGtag,{timeout:3000});}
+    else{setTimeout(loadGtag,1);}
+  }
+  if(document.readyState==='complete'){schedule();}
+  else{window.addEventListener('load',schedule);}
 })();
 </script>
 <style>
