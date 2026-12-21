@@ -1,0 +1,18 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["4V2SA85K33.net.accumentum.training"],
+        "components": [
+          {
+            "/": "*",
+            "comment": "Open PathLearn links on pathlearn.net in the PathLearn iOS app"
+          }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["4V2SA85K33.net.accumentum.training"]
+  }
+}

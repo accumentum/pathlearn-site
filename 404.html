@@ -14,10 +14,11 @@ document.addEventListener('click',function(e){
   else if(u.indexOf('training.accumentum.net')!==-1)kind='sign_in';
   else if(u.indexOf('pathpass')!==-1)kind='pathpass';
   else if(u.indexOf('/training')!==-1)kind='catalog';
+  else if(u.indexOf('book-a-consultation')!==-1)kind='consultation';
   if(!kind)return;
   var text=(a.textContent||'').replace(/\s+/g,' ').trim().slice(0,100);
   if(/@/.test(text)||/@/.test(href))return;
-  gtag('event','cta_click',{cta_type:kind,link_url:href,link_text:text,page_path:location.pathname});
+  gtag('event','cta_click',{cta_type:kind,link_url:href,link_text:text,page_path:location.pathname,transport_type:'beacon'});
 },true);
 document.addEventListener('submit',function(e){
   var form=e.target;
@@ -54,6 +55,13 @@ document.addEventListener('submit',function(e){
   }
   if(document.readyState==='complete'){schedule();}
   else{window.addEventListener('load',schedule);}
+  // Start loading GA4 on the first interaction too, so a quick outbound click is not lost.
+  var early=['pointerdown','keydown','click','touchstart'];
+  function onEarly(){
+    loadGtag();
+    early.forEach(function(t){window.removeEventListener(t,onEarly,true);});
+  }
+  early.forEach(function(t){window.addEventListener(t,onEarly,{capture:true,passive:true});});
 })();
 </script>
-<link rel="icon" href="/img/icon.png"><link rel="stylesheet" href="/styles.css?v=20261108d"></head><body><main class="hero" style="margin:0;min-height:100vh;display:grid;place-items:center;text-align:center"><div class="narrow"><span class="label">404</span><h1>This page is not here.</h1><div class="ctas" style="justify-content:center"><a class="btn btn-primary" href="/">Back to PathLearn™</a><a class="btn btn-secondary" href="https://training.accumentum.net/login">Sign in</a></div></div></main></body></html>
+<link rel="icon" href="/img/icon.png"><link rel="stylesheet" href="/styles.css?v=20261108d"></head><body><main class="hero" style="margin:0;min-height:100vh;display:grid;place-items:center;text-align:center"><div class="narrow"><span class="label">404</span><h1>This page is not here.</h1><div class="ctas" style="justify-content:center"><a class="btn btn-primary" href="/">Back to PathLearn™</a><a class="btn btn-secondary" href="https://training.accumentum.net/login?utm_source=pathlearn&utm_medium=site&utm_campaign=not_found&utm_content=sign_in">Sign in</a></div></div></main></body></html>
